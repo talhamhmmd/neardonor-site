@@ -1,6 +1,6 @@
 // Shared join-form logic for / and /bn/.
 // After running supabase/join.sql, fill in these two values (the anon key is public by design).
-var SUPABASE_URL = '', SUPABASE_ANON_KEY = '';
+var SUPABASE_URL = 'https://zqyatprprpidzpzaafur.supabase.co', SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxeWF0cHJwcnBpZHpwemFhZnVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4OTY2MTMsImV4cCI6MjExMjQ3MjYxM30.F-u0ijBDwerW7ABecCAhj6D_TFemYGGK0--pi1z65bk';
 (function () {
   var bn = document.documentElement.lang === 'bn';
   var T = bn ? {
