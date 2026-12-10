@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – NearDonor</title>
+
+
+
+
+<meta name="theme-color" content="#305CDE">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23305CDE' fill-rule='evenodd' d='M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2zM16 16a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#305CDE;--blue-d:#2447B8;--ink:#0F1B3D;--mute:#4B5775;--tint:#EEF3FF;--line:#DCE4F7;--red:#E5484D;--ok:#1F9D6B;--bg:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;max-width:18ch}
+.lead{color:var(--mute);max-width:56ch;margin-top:16px}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav ul a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+nav ul a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px;transition:background .15s}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.ghost:hover{background:var(--tint)}
+/* hero */
+.hero{padding:72px 0 96px;background:linear-gradient(180deg,var(--tint),#fff 85%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+h1{font-size:clamp(40px,6.4vw,72px);font-weight:800}
+.hero p{font-size:19px;color:var(--mute);margin:22px 0 30px;max-width:46ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.pill{display:inline-block;margin-top:26px;font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+/* request mock */
+.phone{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(48,92,222,.45)}
+.req{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.bg{width:60px;height:60px;border-radius:18px;background:var(--red);color:#fff;font:800 24px 'Bricolage Grotesque',sans-serif;display:grid;place-items:center;flex:none}
+.req b{display:block;font-size:17px}.req span{font-size:14px;color:var(--mute)}
+.resp{list-style:none;padding:0;margin:14px 0 0}
+.resp li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;opacity:0;animation:in .5s forwards}
+.resp li:last-child{border:0}
+.resp li:nth-child(1){animation-delay:.8s}.resp li:nth-child(2){animation-delay:2s}.resp li:nth-child(3){animation-delay:3.4s}
+.resp small{color:var(--mute);display:block}
+.tag{font-size:13px;font-weight:600;color:var(--ok);background:#E6F6EE;padding:4px 12px;border-radius:999px}
+.bar{margin-top:14px;background:var(--tint);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.step{padding:26px 28px 0 0}
+.step i{font:800 15px 'Bricolage Grotesque',sans-serif;font-style:normal;color:var(--blue)}
+.step h3{font-size:24px;margin:8px 0 10px}
+.step p{color:var(--mute);font-size:16px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin-top:40px}
+.feat div{padding:22px 0;border-top:1px solid var(--line)}
+.feat h3{font-size:21px;margin-bottom:6px}
+.feat p{color:var(--mute);font-size:16px}
+/* privacy */
+.priv{background:var(--ink);color:#fff}
+.priv h2{color:#fff}.priv .lead{color:#B9C5E8}
+.rules{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 56px}
+.rules li{padding-left:34px;position:relative;color:#DCE4F7}
+.rules li:before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 5px var(--ink),0 0 0 2px var(--blue)}
+.rules b{color:#fff;display:block}
+/* status */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}
+.cols h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.cols ul{padding-left:18px;color:var(--mute);font-size:16px}.cols li{margin-bottom:6px}
+/* download + partner */
+.box{background:var(--blue);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.box h2{color:#fff}.box p{color:#DCE6FF;margin-top:14px;max-width:48ch}
+.box .btn{background:#fff;color:var(--blue)}.box .btn:hover{background:var(--tint)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.who div{background:var(--tint);border-radius:20px;padding:26px}
+.who h3{font-size:20px;margin-bottom:8px}.who p{font-size:16px;color:var(--mute)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:40px}
+.person{display:flex;gap:18px;align-items:center}
+.av{width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 26px 'Bricolage Grotesque',sans-serif;flex:none}
+.person h3{font-size:22px}.person span{color:var(--mute);font-size:15px;display:block}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){
+ .hero .wrap,.box{grid-template-columns:1fr}
+ .steps,.cols,.who{grid-template-columns:1fr}.steps{border-top:0}.step{border-top:2px solid var(--ink);margin-bottom:22px}
+ .feat,.rules,.team{grid-template-columns:1fr}
+ nav ul{display:none}.box{padding:36px 26px}section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){.resp li{animation:none;opacity:1}html{scroll-behavior:auto}}
+.act{display:flex;align-items:center;gap:18px}.lang{font-weight:600;font-size:15px;text-decoration:none;color:var(--blue)}
+.note{background:#FFF7E6;border-top:1px solid #F5D9A0;border-bottom:1px solid #F5D9A0;padding:14px 0;font-size:15px;color:#5C4400}
+.note b{color:#3D2C00}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 19px 'Bricolage Grotesque',sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:70ch}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.trust h3{font-size:21px;margin-bottom:8px}.trust p{color:var(--mute);font-size:16px}
+.doc{max-width:760px;margin:0 auto;padding:56px 24px 80px}.doc h1{font-size:40px;margin-bottom:8px}.doc h2{font-size:24px;margin:34px 0 8px;max-width:none}.doc p,.doc li{color:var(--mute)}.doc ul{padding-left:22px}.doc .tg{background:var(--tint);border-radius:14px;padding:14px 18px;font-size:15px;color:var(--mute);margin:18px 0}
+@media(max-width:860px){.trust{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header><div class="wrap"><nav><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#305CDE" fill-rule="evenodd" d="M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2zM16 16a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>NearDonor</a><a class="btn ghost" href="/">Back to site</a></nav></div></header>
+<main class="doc"><h1>Privacy Policy</h1><p>Last updated: December 2026</p>
+<div class="tg">This policy covers the NearDonor app and website. NearDonor is an early-stage project and this policy will be updated before public launch.</div>
+<h2>What we collect</h2><ul><li>Your email address or phone number, used to sign you in.</li><li>Your name, blood group, city, whether you are available to donate, and your search radius.</li><li>Your device location, only when you allow it. It is used to work out distances.</li><li>The requests you file (patient and hospital details) and your accept or decline replies.</li><li>Reports and blocks you make, your donation history, and your device’s push notification token.</li><li>Messages you send in the in-app chat.</li><li>If you join the waitlist or volunteer on our website: your name, email, and optionally phone, city, blood group and message.</li></ul>
+<h2>What other users can see</h2><p>Other users never see your phone number, email or exact location. Donors see only the facts about a request they need, plus a rounded distance. Requesters see a donor’s name, blood group and rounded distance after the donor accepts.</p>
+<h2>How we use it</h2><p>To match compatible, available donors to requests, send notifications, keep the service safe, and handle reports. We do not sell your data and we do not show ads.</p>
+<h2>Who runs the servers</h2><p>Data is stored in a Supabase (PostgreSQL) database. Push notifications are delivered through Expo’s push service, which receives only a notification type and request ID, not personal details.</p>
+<h2>Access control</h2><p>Database rules limit each user to their own records. Request status can only be changed by secure server functions, never directly from the app.</p>
+<h2>Keeping and deleting data</h2><p>We keep your data while your account is active. You can ask us to delete your account and data at any time by emailing <a href="mailto:talha@neardonor.com">talha@neardonor.com</a>.</p>
+<h2>Contact</h2><p>Questions about privacy: <a href="mailto:talha@neardonor.com">talha@neardonor.com</a> or <a href="mailto:shuvo@neardonor.com">shuvo@neardonor.com</a>.</p></main><footer><div class="wrap"><span>© 2026 NearDonor · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span><span><a href="mailto:talha@neardonor.com">talha@neardonor.com</a></span></div></footer></body></html>

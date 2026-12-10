@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NearDonor – From urgent need to a connected response</title>
+<meta name="description" content="NearDonor is a non-profit, privacy-first app that matches people who urgently need blood with compatible, available donors nearby, in real time.">
+<meta property="og:title" content="NearDonor – From urgent need to a connected response">
+<meta property="og:description" content="Real-time blood donor matching. Compatible donors nearby are notified instantly. Phone numbers and exact locations stay private.">
+<meta property="og:url" content="https://neardonor.com">
+<meta name="theme-color" content="#305CDE">
+<link rel="alternate" hreflang="bn" href="https://neardonor.com/bn/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23305CDE' fill-rule='evenodd' d='M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2zM16 16a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#305CDE;--blue-d:#2447B8;--ink:#0F1B3D;--mute:#4B5775;--tint:#EEF3FF;--line:#DCE4F7;--red:#E5484D;--ok:#1F9D6B;--bg:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;max-width:18ch}
+.lead{color:var(--mute);max-width:56ch;margin-top:16px}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav ul a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+nav ul a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px;transition:background .15s}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.ghost:hover{background:var(--tint)}
+/* hero */
+.hero{padding:72px 0 96px;background:linear-gradient(180deg,var(--tint),#fff 85%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+h1{font-size:clamp(40px,6.4vw,72px);font-weight:800}
+.hero p{font-size:19px;color:var(--mute);margin:22px 0 30px;max-width:46ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.pill{display:inline-block;margin-top:26px;font-size:14px;color:var(--mute);background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+/* request mock */
+.phone{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(48,92,222,.45)}
+.req{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.bg{width:60px;height:60px;border-radius:18px;background:var(--red);color:#fff;font:800 24px 'Bricolage Grotesque',sans-serif;display:grid;place-items:center;flex:none}
+.req b{display:block;font-size:17px}.req span{font-size:14px;color:var(--mute)}
+.resp{list-style:none;padding:0;margin:14px 0 0}
+.resp li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;opacity:0;animation:in .5s forwards}
+.resp li:last-child{border:0}
+.resp li:nth-child(1){animation-delay:.8s}.resp li:nth-child(2){animation-delay:2s}.resp li:nth-child(3){animation-delay:3.4s}
+.resp small{color:var(--mute);display:block}
+.tag{font-size:13px;font-weight:600;color:var(--ok);background:#E6F6EE;padding:4px 12px;border-radius:999px}
+.bar{margin-top:14px;background:var(--tint);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.step{padding:26px 28px 0 0}
+.step i{font:800 15px 'Bricolage Grotesque',sans-serif;font-style:normal;color:var(--blue)}
+.step h3{font-size:24px;margin:8px 0 10px}
+.step p{color:var(--mute);font-size:16px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin-top:40px}
+.feat div{padding:22px 0;border-top:1px solid var(--line)}
+.feat h3{font-size:21px;margin-bottom:6px}
+.feat p{color:var(--mute);font-size:16px}
+/* privacy */
+.priv{background:var(--ink);color:#fff}
+.priv h2{color:#fff}.priv .lead{color:#B9C5E8}
+.rules{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 56px}
+.rules li{padding-left:34px;position:relative;color:#DCE4F7}
+.rules li:before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 5px var(--ink),0 0 0 2px var(--blue)}
+.rules b{color:#fff;display:block}
+/* status */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}
+.cols h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.cols ul{padding-left:18px;color:var(--mute);font-size:16px}.cols li{margin-bottom:6px}
+/* download + partner */
+.box{background:var(--blue);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.box h2{color:#fff}.box p{color:#DCE6FF;margin-top:14px;max-width:48ch}
+.box .btn{background:#fff;color:var(--blue)}.box .btn:hover{background:var(--tint)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.who div{background:var(--tint);border-radius:20px;padding:26px}
+.who h3{font-size:20px;margin-bottom:8px}.who p{font-size:16px;color:var(--mute)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:40px}
+.person{display:flex;gap:18px;align-items:center}
+.av{width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 26px 'Bricolage Grotesque',sans-serif;flex:none}
+.person h3{font-size:22px}.person span{color:var(--mute);font-size:15px;display:block}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){
+ .hero .wrap,.box{grid-template-columns:1fr}
+ .steps,.cols,.who{grid-template-columns:1fr}.steps{border-top:0}.step{border-top:2px solid var(--ink);margin-bottom:22px}
+ .feat,.rules,.team{grid-template-columns:1fr}
+ nav ul{display:none}.box{padding:36px 26px}section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){.resp li{animation:none;opacity:1}html{scroll-behavior:auto}}
+.act{display:flex;align-items:center;gap:18px}.lang{font-weight:600;font-size:15px;text-decoration:none;color:var(--blue)}
+.note{background:#FFF7E6;border-top:1px solid #F5D9A0;border-bottom:1px solid #F5D9A0;padding:14px 0;font-size:15px;color:#5C4400}
+.note b{color:#3D2C00}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 19px 'Bricolage Grotesque',sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:70ch}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.trust h3{font-size:21px;margin-bottom:8px}.trust p{color:var(--mute);font-size:16px}
+.doc{max-width:760px;margin:0 auto;padding:56px 24px 80px}.doc h1{font-size:40px;margin-bottom:8px}.doc h2{font-size:24px;margin:34px 0 8px;max-width:none}.doc p,.doc li{color:var(--mute)}.doc ul{padding-left:22px}.doc .tg{background:var(--tint);border-radius:14px;padding:14px 18px;font-size:15px;color:var(--mute);margin:18px 0}
+@media(max-width:860px){.trust{grid-template-columns:1fr}}
+.jn{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+form.f{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:16px}
+.f label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.f input,.f select,.f textarea{font:inherit;padding:12px 14px;border:1px solid #B8C4E4;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600}
+.seg input{width:auto;margin-right:8px}.seg label:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.f .chk{display:flex;gap:10px;font-weight:400;font-size:14px;color:var(--mute);align-items:flex-start}.f .chk input{width:auto;margin-top:4px}
+.f button{border:0;cursor:pointer;font:inherit;font-weight:600}.f button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px}
+#fmsg{font-weight:600}#fmsg.ok{color:var(--ok)}#fmsg.err{color:var(--red)}
+@media(max-width:860px){.jn,.f .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+ <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#305CDE" fill-rule="evenodd" d="M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2zM16 16a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>NearDonor</a>
+ <ul><li><a href="#how">How it works</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#safety">Safety</a></li><li><a href="#faq">FAQ</a></li><li><a href="#join">Join</a></li><li><a href="#status">Status</a></li><li><a href="#partner">Partner</a></li><li><a href="#team">Team</a></li></ul>
+ <div class="act"><a class="lang" href="/bn/" lang="bn" hreflang="bn">বাংলা</a><a class="btn" href="#join">Join</a></div>
+</nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>From urgent need to a connected response.</h1>
+  <p>When someone needs blood, minutes matter. NearDonor finds compatible, available donors nearby and alerts them instantly, while keeping everyone’s phone number and exact location private.</p>
+  <div class="cta"><a class="btn" href="#join">Join the waitlist</a><a class="btn ghost" href="#join">Help or support us</a></div>
+  <span class="pill">A non-profit project from Bangladesh. Launch planned for December 2026.</span>
+ </div>
+ <div class="phone" role="img" aria-label="Example of an emergency request with donors responding live">
+  <div class="req"><div class="bg">B+</div><div><b>Emergency blood request</b><span>2 units · Critical · Dhaka</span></div></div>
+  <ul class="resp">
+   <li><div>Donor O+ <small>1.8 km away</small></div><span class="tag">I can help</span></li>
+   <li><div>Donor B+ <small>3.2 km away</small></div><span class="tag">I can help</span></li>
+   <li><div>Donor O- <small>4.5 km away</small></div><span class="tag">I can help</span></li>
+  </ul>
+  <div class="bar"><span>Example screen</span><span>Responses appear live</span></div>
+ </div>
+</div></section>
+<div class="note" role="note"><div class="wrap"><b>Important:</b> NearDonor is a coordination tool, not a medical provider. Hospitals and blood banks must still perform their own donor screening, cross-matching and testing before any transfusion. In a life-threatening emergency, contact the hospital directly or call 999.</div></div>
+
+<section id="how"><div class="wrap">
+ <h2>Three steps, no phone calls.</h2>
+ <p class="lead">Most blood searches still happen through scattered social media posts and calls. NearDonor turns that into one request and one live list of responses.</p>
+ <div class="steps">
+  <div class="step"><i>1</i><h3>File a request</h3><p>Choose the blood group, urgency, patient details and hospital in a short five-step form. Critical requests stay open 6 hours, urgent 24 hours, normal 72 hours.</p></div>
+  <div class="step"><i>2</i><h3>Donors nearby are alerted</h3><p>The server matches by blood compatibility, distance, availability and blocks, then sends a push notification. Only donors who could actually help are asked.</p></div>
+  <div class="step"><i>3</i><h3>Tap I CAN HELP</h3><p>Donors accept or decline in one tap. The requester sees responses live, and the request closes automatically once enough donors accept.</p></div>
+ </div>
+</div></section>
+
+<section style="background:var(--tint)"><div class="wrap">
+ <h2>Built for emergencies, not for browsing.</h2>
+ <div class="feat">
+  <div><h3>Server-side matching</h3><p>Compatibility follows the full ABO and Rh rules, and donor search radius is respected. Nobody can browse a list of donors.</p></div>
+  <div><h3>Live responses</h3><p>Requesters watch accepted and declined replies arrive in real time, with each donor’s blood group and approximate distance.</p></div>
+  <div><h3>Two-sided confirmation</h3><p>A donation counts only after both donor and requester confirm it. Disputes are handled by a reviewed process with an audit record.</p></div>
+  <div><h3>Notification inbox</h3><p>Push alerts open the exact request. An in-app inbox keeps everything in one place, with an unread badge.</p></div>
+  <div><h3>Safety tools</h3><p>Report a request or a user, and block anyone you don’t want to hear from. Blocks work in both directions.</p></div>
+  <div><h3>Works when things go wrong</h3><p>Every screen has clear offline, empty, loading and error states, so the app never leaves you guessing.</p></div>
+ </div>
+</div></section>
+
+<section id="privacy" class="priv"><div class="wrap">
+ <h2>Privacy is not a feature. It is the design.</h2>
+ <p class="lead">Blood requests are sensitive. NearDonor is built so that neither side has to share personal contact details to get help.</p>
+ <ul class="rules">
+  <li><b>No phone numbers exchanged</b>Donors and requesters never see each other’s numbers.</li>
+  <li><b>Exact location stays on the server</b>The app only shows a rounded distance, never coordinates.</li>
+  <li><b>Minimal push messages</b>Notifications carry no names, medical details or locations.</li>
+  <li><b>Rules enforced by the database</b>Request status can’t be changed from a phone. Only secure server functions can do it.</li>
+ </ul>
+</div></section>
+
+
+<section id="safety"><div class="wrap">
+ <h2>Trust and safety, plainly explained.</h2>
+ <p class="lead">Some of this is built today and some is not yet. We would rather tell you than let you assume.</p>
+ <div class="trust">
+  <div><h3>How donors and requesters meet</h3><p>Donors and requesters can talk through the in-app chat, without sharing phone numbers. We will add a hospital check-in code system as soon as possible after launch.</p></div>
+  <div><h3>Donor eligibility</h3><p>Donors choose when they are available. The app does not yet enforce a waiting period between donations or check health criteria, so the hospital’s screening is the safeguard. Automatic recovery tracking is on our list.</p></div>
+  <div><h3>Fake or spam requests</h3><p>Requests expire automatically, only compatible nearby donors are alerted, and anyone can report or block a user. Requests are not yet verified with the hospital. Hospital verification is planned.</p></div>
+ </div>
+</div></section>
+
+<section id="faq" style="background:var(--tint)"><div class="wrap">
+ <h2>Questions people ask.</h2>
+ <div style="margin-top:32px">
+  <details><summary>Is NearDonor a medical service?</summary><p>No. It helps people find willing donors faster. It does not diagnose, test, store blood or replace a hospital. Every donation still goes through the hospital or blood bank’s own checks.</p></details>
+  <details><summary>Is the app really free?</summary><p>Yes. NearDonor is 100% free, and it will stay free forever.</p></details>
+  <details><summary>Where will it work first?</summary><p>We are starting in Dhaka. After that we will expand to other major cities, and then to villages.</p></details>
+  <details><summary>Will there be an iPhone version?</summary><p>Yes. The iOS version will come soon after the Android release, though it will take some time.</p></details>
+  <details><summary>Do I have to share my phone number?</summary><p>Not with other users. Donors and requesters never see each other’s numbers, and exact locations never leave our server. You can sign in with email or phone, and talk to each other in the in-app chat.</p></details>
+  <details><summary>What data do you keep, and where?</summary><p>Your profile, blood group, city, availability and the requests you take part in, stored in a Supabase database. Read the <a href="/privacy.html">Privacy Policy</a> for the full list.</p></details>
+  <details><summary>Can I delete my data?</summary><p>Yes. Email <a href="mailto:talha@neardonor.com">talha@neardonor.com</a> and we will delete your account and data.</p></details>
+  <details><summary>What if I see a suspicious request?</summary><p>Report it from the Safety screen and block the user. Reports are reviewed by our team.</p></details>
+  <details><summary>Is the app live?</summary><p>Not for everyone yet. Public launch is planned for December 2026. Join the waitlist to be the first to know.</p></details>
+
+ </div>
+</div></section>
+
+<section id="status"><div class="wrap">
+ <h2>Where we are, honestly.</h2>
+ <p class="lead">NearDonor is not publicly live yet. Here is exactly what is done and what is not.</p>
+ <div class="cols">
+  <div><h3><span class="dot" style="background:var(--ok)"></span>Built</h3><ul><li>Email and phone sign-in</li><li>Donor matching and request lifecycle</li><li>Accept and decline with live updates</li><li>Push pipeline and in-app inbox</li><li>Reports, blocking and donation confirmation</li><li>In-app chat between donors and requesters</li></ul></div>
+  <div><h3><span class="dot" style="background:#F5A524"></span>Being tested</h3><ul><li>Push alerts and GPS on real phones</li><li>Two-phone request and donation flow</li><li>Staging database load and concurrency checks</li></ul></div>
+  <div><h3><span class="dot" style="background:var(--blue)"></span>Planned</h3><ul><li>Public launch in December 2026</li><li>Map view of nearby requests</li><li>In-app admin tools for moderation</li><li>Partnerships with NGOs and blood organisations</li><li>Hospital check-in code soon after launch</li><li>iOS version after the Android release</li><li>Expansion from Dhaka to major cities, then villages</li></ul></div>
+ </div>
+</div></section>
+
+<section id="join" style="background:var(--tint)"><div class="wrap jn">
+ <div><h2>Join NearDonor.</h2><p class="lead">Be first to know when we launch, or join to help and support NearDonor.</p><p class="lead" style="font-size:15px">We use your details only to contact you about NearDonor. See our <a href="/privacy.html">Privacy Policy</a>.</p></div>
+ <form class="f" id="joinForm" novalidate>
+  <div class="seg" role="radiogroup" aria-label="How do you want to join?"><label><input type="radio" name="kind" value="waitlist" checked>Launch waitlist</label><label><input type="radio" name="kind" value="volunteer">Help or support</label></div>
+  <div class="two"><label>Full name<input name="name" required maxlength="120" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label></div>
+  <div class="two"><label>Phone (optional)<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label><label>City<input name="city" maxlength="80" autocomplete="address-level2"></label></div>
+  <label>Blood group (optional)<select name="blood_group"><option value="">Not sure / prefer not to say</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+  <label>Anything you’d like us to know (optional)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="chk"><input type="checkbox" name="ok" required>I agree that NearDonor may contact me about the launch or how I can help.</label>
+  <button class="btn" type="submit" id="fbtn">Join</button>
+  <p id="fmsg" role="status" aria-live="polite"></p>
+ </form>
+</div></section>
+
+<section id="partner" style="padding-top:0"><div class="wrap">
+ <h2>Help us reach the people who need it.</h2>
+ <p class="lead">NearDonor works best when the community behind it is strong. We are looking for organisations to build it with.</p>
+ <div class="who">
+  <div><h3>NGOs and blood organisations</h3><p>Bring your donor community onto one reliable, privacy-first platform.</p></div>
+  <div><h3>Universities and clubs</h3><p>Student groups are often the first to answer an urgent call. Let’s make that easier.</p></div>
+  <div><h3>Sponsors and supporters</h3><p>Fund, host or mentor an early non-profit project that saves time when it matters most.</p></div>
+ </div>
+ <p style="margin-top:28px"><a class="btn" href="mailto:shuvo@neardonor.com?subject=NearDonor%20partnership">Talk to our partnerships lead</a></p>
+</div></section>
+
+<section id="team" style="background:var(--tint)"><div class="wrap">
+ <h2>The people behind it.</h2>
+ <div class="team">
+  <div class="person"><div class="av" aria-hidden="true">TC</div><div><h3>Talha Mohammad Chowdhury</h3><span>Co-founder and Director</span><a href="mailto:talha@neardonor.com">talha@neardonor.com</a></div></div>
+  <div class="person"><div class="av" aria-hidden="true">SS</div><div><h3>Shoaib Islam Shuvo</h3><span>Co-founder and Head of Partnerships</span><a href="mailto:shuvo@neardonor.com">shuvo@neardonor.com</a></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 NearDonor. A non-profit project. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span><span><a href="mailto:talha@neardonor.com">talha@neardonor.com</a> · <a href="mailto:shuvo@neardonor.com">shuvo@neardonor.com</a></span></div></footer>
+<script src="/join.js" defer></script>
+</body>
+</html>
